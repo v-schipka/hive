@@ -20,29 +20,24 @@ Run the installer from `dist/` (see "Develop and build" for how to create it). H
 Uninstalling removes the autostart entry. Your data stays in `%APPDATA%\Hive` until you delete that folder.
 
 ## The orb
-- Sits bottom right of your main screen and stays on top of other programs. **Drag** it anywhere, **click** it to open the menu.
-- The ring fills up until the next reminder, in that reminder's colour. It turns grey when everything is paused or there are no reminders.
-- The small **x** on the ring quits Hive.
-- The small **image button** below the x opens a little menu: **Choose image…** puts a picture of your choice in the middle of the orb (PNG, JPG, BMP or GIF, up to 25 MB; it is cropped to a square, and animated GIFs show their first frame), **Use default image** brings the Cancer constellation back. The same two choices are in the tray menu. Hive keeps its own copy of the picture in `%APPDATA%\Hive`, so the original file can be moved or deleted.
+<img src="docs/orb.png" alt="The Hive orb" width="140" align="right">
+
+- Sits on your screen above other programs. **Drag** it anywhere, **click** it to open the menu.
+- The ring fills up until your next reminder, in that reminder's colour.
+- The **x** quits Hive. The **image button** lets you put your own picture in the middle of the orb (PNG, JPG, BMP or GIF) or go back to the default constellation.
 
 ## Reminders
-Open the **Reminders** tab of the menu. Hive starts with two: stretch every two hours and a glass of water every hour. They are lined up (half past, quarter past) so they never go off together. Copies of the old defaults you never changed (hourly stretch, coffee, water every 30 minutes) are switched to these once.
+Open the **Reminders** tab of the menu and press **+** to add one. Hive starts with a stretch reminder every two hours and a water reminder every hour.
 
-- **Add** a reminder with the + button while the Reminders tab is open: the **Add Content** window opens on its Reminders tab (from the Entries tab it opens on Entries).
-- **Interval**: repeat every N minutes, hours or days, optionally lined up on a **start time** (every 2 hours from 14:00). **Set time**: every day at a time.
-- **Color** for the card and the orb ring. **Repeat** or **Only once**: a one-time reminder stays on screen until you tap **Done**, then it is removed.
-- A reminder card shows next to the orb with **Done** and **In 10 min** (snooze). Repeating cards close themselves after a minute. Reminders that are due together appear one after the other.
-- **Pause all** (top of the Reminders tab, or in the tray menu) stops every reminder; the single pause button pauses just one.
-- **Missed reminders**: if the PC was asleep, one summary card lists what you missed (with how many times). It stays until you tap **Got it**. Repeating reminders that came due while Hive was closed simply continue.
-- A **soft chime** plays with each reminder (switch it off per reminder; **Preview sound** in the form).
+- **Interval** (every N minutes, hours or days, optionally from a start time) or **Set time** (every day at a time).
+- Pick a **color**, choose **Repeat** or **Only once**, and switch the soft chime on or off.
+- A card appears next to the orb with **Done** and **In 10 min** (snooze).
+- **Pause all** stops every reminder. If your PC was asleep, one card lists the reminders you missed.
 
-## The menu
-- **TEMP** at the top is a scratch pad. It lives in memory only and is cleared when the menu closes, on quit and after a crash.
-- Link, text and Formatter entries (green, blue, yellow). Drag the icon of an entry to reorder. Edit a Formatter's JavaScript with the pencil.
-- Resize the menu by dragging its edges (double click an edge to reset).
-- The moon/sun button next to + switches between light and dark mode (remembered).
-- The + button opens the **Add Content** window (tab **Entries**) to create links, texts, Formatters and **groups**.
-- **Groups** hold entries: drag an entry by its icon into a group or out of it (or use the arrow keys: left leaves, right enters the group above). A group has a pencil to rename it, a trash can to delete it (its entries stay) and an arrow to collapse it.
+## Entries
+- The **Entries** tab holds your **links**, **texts** and **Formatters**. Add them with **+**, drag them to reorder, and collect them in **groups**.
+- **TEMP** at the top is a scratch pad that is cleared when the menu closes.
+- The moon/sun button switches between light and dark mode.
 
 A **Formatter** is JavaScript with a function `format(input)` that takes a string and returns a string. It runs in a sandbox
 without network or file access, and the result is copied to the clipboard.

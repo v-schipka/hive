@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'">
+<title>Hive reminder</title>
+<link rel="stylesheet" href="ui.css">
+</head>
+<body class="note-body">
+<div class="note" role="alert">
+  <div class="note-ic" id="ic"></div>
+  <div class="note-main">
+    <div class="note-title" id="title"></div>
+    <div class="note-text" id="text"></div>
+    <div class="note-lines" id="lines"></div>
+    <div class="note-btns">
+      <button class="btn" id="done" type="button">Done</button>
+      <button class="btn ghost" id="snooze" type="button">In 10 min</button>
+    </div>
+  </div>
+</div>
+<script src="icons.js"></script>
+<script src="chime.js"></script>
+<script src="note.js"></script>
+</body>
+</html>

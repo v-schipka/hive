@@ -1,0 +1,47 @@
+{
+  "name": "hive",
+  "version": "1.1.0",
+  "description": "Hive: a desktop orb that keeps your links, texts and formatters and shows reminders you define.",
+  "main": "main.js",
+  "author": "Hive",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test \"tests/*.test.js\"",
+    "icons": "node scripts/make-icons.js",
+    "dist": "electron-builder --win --x64"
+  },
+  "build": {
+    "appId": "com.hive.app",
+    "productName": "Hive",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico",
+      "installerHeaderIcon": "assets/icon.ico",
+      "shortcutName": "Hive",
+      "include": "build/installer.nsh"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  }
+}

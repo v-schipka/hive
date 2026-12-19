@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'">
+<title>Add Content</title>
+<link rel="stylesheet" href="ui.css">
+</head>
+<body class="">
+<div class="window">
+  <div class="card" style="flex:1"><div class="space" aria-hidden="true"><i class="neb n1"></i><i class="neb n2"></i><i class="neb n3"></i><i class="shoot s1"></i><i class="shoot s2"></i><i class="fl" style="left:91%;top:11%;--s:1;animation-delay:-2s;animation-duration:9s"><b></b></i><i class="fl" style="left:7%;top:82%;--s:1.2;animation-delay:-7s;animation-duration:10s"><b></b></i><i class="fl" style="left:80%;top:90%;--s:1.5;animation-delay:-4s;animation-duration:8s"><b></b></i><i class="fl" style="left:47%;top:96%;--s:1;animation-delay:-1s;animation-duration:11s"><b></b></i><i class="fl" style="left:14%;top:5%;--s:.9;animation-delay:-6s;animation-duration:9.5s"><b></b></i><i class="fl" style="left:94%;top:55%;--s:1.1;animation-delay:-8s;animation-duration:7.5s"><b></b></i><i class="fl" style="left:32%;top:88%;--s:1.3;animation-delay:-3s;animation-duration:10.5s"><b></b></i></div>
+    <div class="config" id="config" style="display:flex;flex-direction:column">
+      <div class="config-head" id="head">
+        <div class="title">Add Content</div>
+        <button class="icon-btn nodrag" id="close" type="button" aria-label="Close"></button>
+      </div>
+      <div class="tabs" role="tablist" aria-label="What to add">
+        <button type="button" role="tab" id="tab-entries" aria-selected="true">Entries</button>
+        <button type="button" role="tab" id="tab-schedules" aria-selected="false">Reminders</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:4px">
+        <p class="lead" id="lead">Create entries and groups to keep track of your thoughts and resources.</p>
+      </div>
+
+      <div class="tiles" id="panel-entries">
+        <section class="tile link" aria-labelledby="h-link">
+          <div class="row"><div class="badge" id="ic-link"></div><h2 id="h-link">New link</h2></div>
+          <label>Title<input class="field" id="link-title" maxlength="120" placeholder="e.g. Xtract Universal docs" autocomplete="off"></label>
+          <label>Link<input class="field" id="link-url" maxlength="2048" placeholder="https://" autocomplete="off" spellcheck="false"></label>
+          <p class="msg" id="msg-link" role="status"></p>
+          <button class="btn" id="add-link" type="button"></button>
+        </section>
+        <section class="tile text" aria-labelledby="h-text">
+          <div class="row"><div class="badge" id="ic-text"></div><h2 id="h-text">New text</h2></div>
+          <label>Title<input class="field" id="text-title" maxlength="120" placeholder="e.g. VPN notes" autocomplete="off"></label>
+          <label>Text<textarea class="field" id="text-body" placeholder="Paste or type your text"></textarea></label>
+          <p class="msg" id="msg-text" role="status"></p>
+          <button class="btn" id="add-text" type="button"></button>
+        </section>
+        <section class="tile formatter" aria-labelledby="h-fmt">
+          <div class="row">
+            <div class="badge" id="ic-fmt"></div><h2 id="h-fmt">New Formatter</h2>
+            <div class="tipwrap">
+              <button class="info-btn" type="button" aria-label="Required JavaScript format" id="info"></button>
+              <div class="tooltip" role="tooltip">
+                <b>Required format</b>
+                <span>Define a function named format. It gets the input as a string and must return a string.</span>
+                <pre>function format(input) {
+  return "ping " + input;
+}</pre>
+                <small>Runs sandboxed, with no network or file access.</small>
+              </div>
+            </div>
+          </div>
+          <label>Title<input class="field" id="fmt-title" maxlength="120" placeholder="e.g. IP to ping" autocomplete="off"></label>
+          <label>JavaScript<textarea class="field mono" id="fmt-code" placeholder="function format(input) { ... }" spellcheck="false"></textarea></label>
+          <p class="msg" id="msg-fmt" role="status"></p>
+          <button class="btn" id="add-fmt" type="button"></button>
+        </section>
+        <section class="tile group" aria-labelledby="h-group">
+          <div class="row"><div class="badge" id="ic-group"></div><h2 id="h-group">New group</h2></div>
+          <label>Group name<input class="field" id="group-title" maxlength="120" placeholder="e.g. Work" autocomplete="off"></label>
+          <button class="btn" id="add-group" type="button"></button>
+          <p class="msg" id="msg-group" role="status"></p>
+        </section>
+      </div>
+      <div class="tiles" id="panel-schedules" hidden>
+        <section class="tile sched" aria-labelledby="h-sched">
+          <div class="row"><div class="badge" id="ic-sched"></div><h2 id="h-sched">New reminder</h2></div>
+          <div class="sform">
+            <div class="col">
+              <label>Reminder text<input class="field" id="s-text" maxlength="120" placeholder="e.g. Drink a glass of water" autocomplete="off"></label>
+              <div>
+                <span class="lbl">When</span>
+                <div class="seg" role="group" aria-label="When">
+                  <button type="button" id="mode-interval" aria-pressed="true">Interval</button>
+                  <button type="button" id="mode-time" aria-pressed="false">Set time</button>
+                </div>
+              </div>
+              <div class="when-stack">
+              <div id="box-interval" class="col">
+                <div>
+                  <span class="lbl">Repeat every</span>
+                  <div class="every-row">
+                    <input class="field num" id="s-value" type="number" min="1" max="999" value="1" aria-label="Number">
+                    <select class="field" id="s-unit" aria-label="Unit"><option value="minutes">Minutes</option><option value="hours" selected>Hours</option><option value="days">Days</option></select>
+                  </div>
+                </div>
+                <div>
+                  <label class="check"><input type="checkbox" id="s-hasstart"> Start at a set time</label>
+                  <div style="margin-top:8px"><input class="field" id="s-start" type="time" value="08:00" disabled aria-label="Start time"></div>
+                </div>
+              </div>
+              <div id="box-time" class="off" inert>
+                <span class="lbl">At</span>
+                <input class="field" id="s-time" type="time" value="08:00" aria-label="Time">
+              </div>
+              </div>
+            </div>
+            <div class="col">
+              <div>
+                <span class="lbl">Color</span>
+                <div class="swatches" id="swatches" role="radiogroup" aria-label="Color"></div>
+              </div>
+              <div>
+                <span class="lbl">After it has run</span>
+                <div class="seg" role="group" aria-label="After it has run">
+                  <button type="button" id="rep-yes" aria-pressed="true">Repeat</button>
+                  <button type="button" id="rep-no" aria-pressed="false">Only once</button>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;gap:12px">
+                <label class="check"><input type="checkbox" id="s-sound" checked> Play a soft sound</label>
+                <button class="btn ghost preview" id="s-preview" type="button">Preview sound</button>
+              </div>
+              <div class="summary" id="s-summary" aria-live="polite"></div>
+            </div>
+            <div class="actions">
+              <button class="btn" id="add-sched" type="button"></button>
+              <button class="btn ghost" id="cancel-sched" type="button" hidden>Cancel</button>
+              <p class="msg" id="msg-sched" role="status"></p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="icons.js"></script>
+<script src="theme.js"></script>
+<script src="chime.js"></script>
+<script src="sched-ui.js"></script>
+<script src="config.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<rect width="256" height="256" rx="56" fill="#CED4DA"/>
+<circle cx="128" cy="128" r="92" fill="#E9ECEF"/>
+<path d="M128 36 A92 92 0 1 1 65.02 195.07 L80.08 179.03 A70 70 0 1 0 128 58 Z" fill="#2F9E5B"/>
+<circle cx="128" cy="128" r="70" fill="#212529"/>
+<style>.star{fill:#F1F3F5;stroke:none}</style>
+<g transform="translate(78 78) scale(4.167)" fill="none" stroke="#F1F3F5" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.56 4.91 L8.81 7.81"/><path d="M10.79 10.27 L10.83 10.36"/><path d="M11.93 14.38 L12.44 17.93"/><path d="M13.54 13.16 L19.39 15.77"/><path class="star" d="M2.50 1.60 L3.00 2.81 L4.31 2.91 L3.31 3.76 L3.62 5.04 L2.50 4.36 L1.38 5.04 L1.69 3.76 L0.69 2.91 L2.00 2.81 Z"/><path class="star" d="M10.17 7.69 L10.45 8.36 L11.17 8.41 L10.62 8.88 L10.79 9.59 L10.17 9.21 L9.55 9.59 L9.72 8.88 L9.17 8.41 L9.89 8.36 Z"/><path class="star" d="M11.63 10.80 L12.02 11.76 L13.05 11.84 L12.27 12.51 L12.51 13.52 L11.63 12.98 L10.74 13.52 L10.98 12.51 L10.20 11.84 L11.23 11.76 Z"/><path class="star" d="M12.71 18.51 L13.05 19.33 L13.94 19.41 L13.26 19.99 L13.47 20.86 L12.71 20.39 L11.94 20.86 L12.15 19.99 L11.47 19.41 L12.36 19.33 Z"/><path class="star" d="M21.67 14.88 L22.17 16.09 L23.48 16.20 L22.48 17.05 L22.79 18.32 L21.67 17.64 L20.55 18.32 L20.86 17.05 L19.86 16.20 L21.17 16.09 Z"/></g>
+</svg>
